@@ -4,6 +4,8 @@ A tiny macOS menu bar app for writing quick notes somewhere safe.
 
 Write your message in a rich-text note, format it, add links, then copy with all formatting and line breaks intact. When you've sent it, delete the note with one click!
 
+![Notes in the Napkin, Sticky Note and Glass themes](docs/screenshots.webp)
+
 ## Why
 
 Useful for writing down quick notes and drafting long messages in Slack without accidentally hitting send.
