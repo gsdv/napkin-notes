@@ -96,7 +96,7 @@ final class PeelOverlay {
     init(over note: NSWindow, gpu: NapkinGPU) {
         let frame = note.frame.insetBy(dx: -Self.margin, dy: -Self.margin)
         surface = NapkinSurface(gpu: gpu)
-        panel = NSWindow(contentRect: frame, styleMask: .borderless, backing: .buffered, defer: false)
+        panel = OverlayWindow(contentRect: frame, styleMask: .borderless, backing: .buffered, defer: false)
         panel.isReleasedWhenClosed = false
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -118,4 +118,10 @@ final class PeelOverlay {
         }
         if later { DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: close) } else { close() }
     }
+}
+
+/// macOS moves windows down to keep them clear of the menu bar. Near the top of the screen the
+/// overlay's margin reaches past it, and the held note would jump down, away from the hand.
+private final class OverlayWindow: NSWindow {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
 }

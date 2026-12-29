@@ -336,7 +336,9 @@ struct PaperMotionEffect: ViewModifier {
                     NapkinSurfaceView(motion: motion, button: button, gpu: gpu)
                         .ignoresSafeArea()
                         .allowsHitTesting(false)
-                        .opacity(motion.active ? 1 : 0)
+                        // A held sticky note is drawn in its overlay; this still has the last
+                        // napkin frame from before the theme was switched.
+                        .opacity(motion.active && stickyNote == nil ? 1 : 0)
                         .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMoveNotification)) { event in
                             if let window = event.object as? NSWindow, window === chrome.window {
                                 motion.begin(in: window, resizing: false)
